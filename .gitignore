@@ -3,3 +3,8 @@ __pycache__/
 /bin/
 /runtime/
 *.pkg.tar.*
+
+# Xingyao subdir build artifacts
+xingyao/**/build/
+xingyao/**/test_engine
+xingyao/**/*.dSYM/
