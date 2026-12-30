@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include "fir.h"
 #include <thread>
 
 // Chain order (HAL-AudioServer-Design.md section 4):
@@ -419,13 +420,7 @@ void Engine::ProcessChunk(float* l, float* r, int n, const Snapshot& snap) {
         float* work[2] = {workL_, workR_};
         for (int c = 0; c < 2; ++c) {
             std::memcpy(&firBuf_[c][kFirTaps - 1], work[c], (size_t)n * sizeof(float));
-            for (int i = 0; i < n; ++i) {
-                const float* buf = &firBuf_[c][kFirTaps - 1 + i];
-                double acc = 0.0;
-                for (int j = 0; j < kFirTaps; ++j)
-                    acc += (double)fir_[c][j] * (double)buf[-j];
-                work[c][i] = (float)acc;
-            }
+            xyFir(work[c],firBuf_[c]+kFirTaps-1,fir_[c],n,kFirTaps);
             std::memmove(&firBuf_[c][0], &firBuf_[c][n],
                          (size_t)(kFirTaps - 1) * sizeof(float));
         }

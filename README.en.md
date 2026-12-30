@@ -1,4 +1,4 @@
-[Xingyao 14 macOS HAL](https://github.com/toamdou/nahimic-linux/releases/download/1.0/Xingyao14-Audio-1.0.zip) · [Setup](Tahoe/README.md)
+[Xingyao 14 macOS HAL](https://github.com/toamdou/nahimic-linux/releases/download/1.0/Xingyao14-Audio-R48-Offline-1.0.zip) · [Setup](Tahoe/README.md)
 
 # Nahimic Linux
 

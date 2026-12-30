@@ -675,6 +675,12 @@ static void TapThreadMain() {
             TeardownTapPath();
             return;
         }
+        // Only our own speaker tap opts in to idle sleep. Playback clients keep their assertions.
+        AudioObjectPropertyAddress sleepKey{kAudioHardwarePropertySleepingIsAllowed,kAudioObjectPropertyScopeGlobal,kAudioObjectPropertyElementMain};
+        UInt32 allowed=1,actual=0,size=sizeof(actual);
+        auto rc=AudioObjectSetPropertyData(kAudioObjectSystemObject,&sleepKey,0,nullptr,sizeof(allowed),&allowed);
+        if(!rc)rc=AudioObjectGetPropertyData(kAudioObjectSystemObject,&sleepKey,0,nullptr,&size,&actual);
+        XYLog("[tap] idle sleep rc=%d allowed=%u",(int)rc,(unsigned)actual);
         e = AudioDeviceStart(g.aggID, g.ioProc);
         XYLog("[tap] AudioDeviceStart result=%d elapsed=%llums", (int)e, (unsigned long long)elapsedMs());
         if (e) {
