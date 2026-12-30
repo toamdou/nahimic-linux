@@ -1,3 +1,11 @@
+# 星耀 14 · macOS 音效与 Nahimic Linux
+
+[下载 XingyaoAudio · macOS HAL ZIP](https://github.com/toamdou/nahimic-linux/releases/download/1.0/Xingyao14-Audio-1.0.zip) · [安装与回退](Tahoe/README.md) · [星耀整机索引](https://github.com/toamdou/xingyao14-macos-tahoe)
+
+仓库根目录 `Install.command` 下载并核对固定版本。离线安装请解压 Release 中的 ZIP，运行包内 `Install.command`。
+
+macOS 版本使用 [XingyaoAudio HAL](xingyao/) 和 [控制中心](https://github.com/toamdou/Xingyao14-ControlCenter)。以下为独立 Linux 项目说明。
+
 # Nahimic Linux
 
 **简体中文** | [English](README.en.md)
